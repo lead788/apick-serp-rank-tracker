@@ -1,0 +1,62 @@
+{
+  "id": "apick-serp-rank-tracker",
+  "bin": "serp-rank-tracker",
+  "title": "구글 검색 순위 추적",
+  "description": "키워드별로 내 도메인의 구글 검색 순위를 확인하고 지난 실행과 비교해 변동을 표시합니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "keyword"
+  },
+  "options": [
+    {
+      "name": "domain",
+      "help": "내 도메인",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/google_rank_check",
+      "params": {
+        "keyword": "{input}",
+        "domain": "{opt.domain}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "순위",
+      "path": [
+        "rank",
+        "position"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "노출 URL",
+      "path": [
+        "url",
+        "found_url"
+      ],
+      "fmt": "cut:60"
+    }
+  ],
+  "summary": [
+    {
+      "type": "changed",
+      "title": "순위 변동"
+    }
+  ],
+  "watch": {
+    "key": [
+      "검색어"
+    ],
+    "fields": [
+      "순위"
+    ],
+    "markFirstRun": true
+  },
+  "highCost": true
+}

@@ -1,0 +1,36 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "사업자 조회 api"
+  ],
+  "sampleOptions": {
+    "domain": "example.com"
+  },
+  "mock": {
+    "/rest/google_rank_check": {
+      "rank": 7,
+      "url": "https://example.com/biz",
+      "cost": 120
+    }
+  },
+  "expect": {
+    "순위": 7
+  },
+  "expectedRows": [
+    {
+      "입력값": "사업자 조회 api",
+      "순위": 7,
+      "노출 URL": "https://example.com/biz",
+      "처리상태": "완료",
+      "변동": "신규"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/google_rank_check"
+  ],
+  "expectedFirstParams": {
+    "keyword": "사업자 조회 api",
+    "domain": "example.com"
+  }
+}

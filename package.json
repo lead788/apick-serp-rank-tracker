@@ -1,0 +1,25 @@
+{
+  "name": "apick-serp-rank-tracker",
+  "version": "1.0.0",
+  "description": "구글 검색 순위 추적 — 키워드별로 내 도메인의 구글 검색 순위를 확인하고 지난 실행과 비교해 변동을 표시합니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "serp-rank-tracker": "bin/serp-rank-tracker.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/serp-rank-tracker.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "seo",
+    "rank"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}
